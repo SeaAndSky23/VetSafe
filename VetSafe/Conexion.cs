@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Data;
-using Microsoft.Data.SqlClient;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace VetSafe
 {
@@ -81,17 +83,21 @@ namespace VetSafe
         /// </summary>
         public static string? ValidarLogin(string usuario, string contrasena)
         {
+            string hash = Convert.ToBase64String(
+                SHA256.HashData(Encoding.UTF8.GetBytes(contrasena)));
+
             const string sql = @"
-                SELECT r.nombre_rol
-                FROM dbo.Usuario u
-                INNER JOIN dbo.Rol r ON r.id_rol = u.id_rol
-                WHERE u.nombre_usuario = @usuario
-                  AND u.contrasena = @contrasena
-                  AND u.estado = 1;";
+        SELECT r.nombre_rol
+        FROM dbo.Usuario u
+        INNER JOIN dbo.Rol r ON r.id_rol = u.id_rol
+        WHERE u.nombre_usuario = @usuario
+          AND (u.contrasena = @contrasena OR u.contrasena = @hash)
+          AND u.estado = 1;";
 
             var resultado = ValorUnico(sql,
                 new SqlParameter("@usuario", SqlDbType.NVarChar, 40) { Value = usuario },
-                new SqlParameter("@contrasena", SqlDbType.VarChar, 50) { Value = contrasena });
+                new SqlParameter("@contrasena", SqlDbType.VarChar, 50) { Value = contrasena },
+                new SqlParameter("@hash", SqlDbType.VarChar, 50) { Value = hash });
 
             return resultado as string;
         }

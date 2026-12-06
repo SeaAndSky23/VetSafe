@@ -18,7 +18,7 @@ namespace VetSafe
                 return;
             }
 
-            Inicio frm = new Inicio();
+            Inicio frm = new Inicio(txtuser.Text.Trim(), rol);
             frm.Show();
             this.Hide();
         }
