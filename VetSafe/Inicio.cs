@@ -75,7 +75,7 @@ namespace VetSafe
             btncitas.Click += (s, e) => Abrir(new ucCitas(), btncitas);            // CITAS
             btnhisclini.Click += (s, e) => Abrir(new ucHistorias(), btnhisclini);        // HISTORIAS CLINICAS
             btninventario.Click += (s, e) => Abrir(new ucInventario(_usuario), btninventario);       // INVENTARIO
-            btnpagos.Click += (s, e) => Abrir(new ucPagos(), btnpagos);            // PAGOS
+            btnpagos.Click += (s, e) => Abrir(new ucPagos(_usuario), btnpagos);            // PAGOS
             btnpersonal.Click += (s, e) => Abrir(new ucPersonal(), btnpersonal);     // PERSONAL
             btnreportes.Click += (s, e) => Abrir(new ucReportes(), btnreportes);     // REPORTES
             button9.Click += (s, e) => this.Close();                             // SALIR
